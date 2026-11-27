@@ -1,0 +1,125 @@
+.work:has(.gallery[data-view="strip"]) {
+  min-height: 100svh;
+}
+
+.gallery[data-view] .gallery-toolbar {
+  justify-content: center;
+  flex-wrap: wrap;
+  row-gap: .15rem;
+}
+
+.gallery[data-view] button[aria-pressed="true"] {
+  color: var(--gold);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .38em;
+  text-decoration-color: #f4d88d90;
+}
+
+.gallery[data-view] .strip-controls button {
+  border-color: transparent;
+}
+
+.gallery[data-view="strip"] .project-list {
+  --center-card: clamp(17rem, 37vw, 38rem);
+  --side-card: var(--center-card);
+  --strip-gap: clamp(.7rem, 1.1vw, 1.15rem);
+  margin-inline: calc(50% - 50vw);
+  min-height: 0;
+  padding-block: .6rem .25rem;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.gallery[data-view="strip"] .project-card {
+  translate: var(--gallery-drag, 0px) 0;
+  top: .6rem;
+}
+
+.gallery[data-view="strip"] .project-card[data-position="current"] {
+  top: auto;
+}
+
+.gallery[data-view="strip"] .project-card[data-position="previous"] {
+  right: calc(50% + var(--center-card) / 2 + var(--strip-gap));
+  transform: perspective(48rem) rotateY(19deg) scale(.985);
+}
+
+.gallery[data-view="strip"] .project-card[data-position="next"] {
+  left: calc(50% + var(--center-card) / 2 + var(--strip-gap));
+  transform: perspective(48rem) rotateY(-19deg) scale(.985);
+}
+
+.gallery[data-view="strip"] .project-card:not([data-position="current"]) {
+  margin-top: 0;
+  opacity: .78;
+}
+
+.gallery[data-view="strip"] .project-card:not([data-position="current"]) .project-caption {
+  visibility: hidden;
+}
+
+.gallery[data-view="strip"] .project-link {
+  position: relative;
+}
+
+.gallery[data-view="strip"] .project-card[data-position="current"] .project-cover {
+  animation: none;
+  outline: 1px solid #f7d9884d;
+  outline-offset: 4px;
+}
+
+.gallery[data-view="strip"] .project-card[data-position="current"] .project-link::after {
+  --marker: #f9de9aca;
+  content: "";
+  position: absolute;
+  top: -8px;
+  inset-inline: -8px;
+  height: calc(var(--center-card) * .625 + 16px);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--marker), var(--marker)) left 3px top / 1px 7px,
+    linear-gradient(var(--marker), var(--marker)) left top 3px / 7px 1px,
+    linear-gradient(var(--marker), var(--marker)) right 3px top / 1px 7px,
+    linear-gradient(var(--marker), var(--marker)) right top 3px / 7px 1px,
+    linear-gradient(var(--marker), var(--marker)) left 3px bottom / 1px 7px,
+    linear-gradient(var(--marker), var(--marker)) left bottom 3px / 7px 1px,
+    linear-gradient(var(--marker), var(--marker)) right 3px bottom / 1px 7px,
+    linear-gradient(var(--marker), var(--marker)) right bottom 3px / 7px 1px;
+  background-repeat: no-repeat;
+}
+
+.gallery[data-view="strip"] .project-caption {
+  justify-content: center;
+  text-align: center;
+  border-bottom: 0;
+}
+
+.gallery[data-view="strip"] .gallery-footer {
+  justify-content: center;
+  margin-top: .35rem;
+}
+
+.gallery[data-view="strip"] .project-cover img {
+  -webkit-user-drag: none;
+}
+
+.gallery[data-view="strip"] .project-list[data-dragging],
+.gallery[data-view="strip"] .project-list[data-dragging] .project-link {
+  cursor: grabbing;
+}
+
+.gallery[data-view="strip"] .project-list[data-dragging] .project-link img {
+  transform: none;
+}
+
+@media (max-width: 760px) {
+  .gallery[data-view] .view-options [data-view] {
+    display: inline-flex;
+  }
+
+  .gallery[data-view="strip"] .project-list {
+    --center-card: 67vw;
+    --strip-gap: .65rem;
+  }
+}

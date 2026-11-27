@@ -1,519 +1,265 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manish Portfolio</title>
-
-  <!-- CSS Link -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <meta name="theme-color" content="#17120e">
+  <meta name="description" content="Gundam Manish Kumar Reddy’s portfolio of frontend, AI, and full-stack projects.">
+  <title>Manish Reddy — Full-Stack &amp; AI Developer</title>
+  <link rel="preload" href="assets/portrait.webp" as="image">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="gallery-motion.css">
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollToPlugin.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/Flip.min.js" defer></script>
+  <script src="webgl.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-
-  <!-- Navbar -->
-<nav>
-    <h2 class="logo">Manish.</h2>
-
-    <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="#certifications">Certificates</a></li>
-    </ul>
-</nav>
-
-<!-- Hero Section -->
-<section id="home" class="hero">
-
-    <div class="hero-text">
-        <h1>Hi, I'm <span>Gundam Manish Kumar Reddy</span> 👋</h1>
-
-        <h3>CSE Student | AI & Frontend Enthusiast</h3>
-
-        <p>
-            Passionate about building modern web experiences 
-            and AI-powered applications.
-        </p>
-
-        <button><a href="#projects">View Projects</a></button>
-    </div>
-
-</section>
-<!-- About Section -->
-
-<section id="about" class="about">
-
-    <div class="about-container">
-
-        <h2>About Me</h2>
-
-        <p>
-            I am a Computer Science student passionate about 
-            frontend development and AI-powered applications. 
-            I enjoy building modern, responsive websites and 
-            experimenting with real-world AI integrations using APIs.
-        </p>
-
-        <div class="about-cards">
-
-            <div class="card">
-                <h3>Frontend</h3>
-                <p>HTML, CSS, Bootstrap, Responsive Design</p>
-            </div>
-
-            <div class="card">
-                <h3>AI & APIs</h3>
-                <p>Gemini API, Prompt Engineering, Hugging Face</p>
-            </div>
-
-            <div class="card">
-                <h3>Learning</h3>
-                <p>JavaScript, Backend Development, Full Stack</p>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-<!-- Projects Section -->
-
-<section id="projects" class="projects">
-
-    <h2>Projects</h2>
-
-    <div class="project-container">
-
-        <!-- Project 1 -->
-
-        <div class="project-card">
-
-            <h3>AI Study Assistant</h3>
-
-            <p>
-                Built a persona-based AI assistant using 
-                Google Gemini API with dynamic teaching styles 
-                and interactive responses.
-            </p>
-
-            <div class="tech-stack">
-                <span>Python</span>
-                <span>Gemini API</span>
-                <span>Hugging Face</span>
-            </div>
-
-            <div class="project-buttons">
-                <a href="https://github.com/manishreddy1818/AI-Study-Assistant-Gemini">GitHub</a>
-                <a href="https://huggingface.co/spaces/Manishreddy18/My-Study-Assistant">Hugging Face Live</a>
-            </div>
-
-        </div>
-
-        <!-- Project 2 -->
-
-        <div class="project-card">
-
-            <h3>Tourism Website</h3>
-
-            <p>
-             Developed a responsive tourism website featuring 
-             destination highlights, modern layouts, and 
-             mobile-friendly design principles.
-            </p>
-
-            <div class="tech-stack">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>Bootstrap</span>
-            </div>
-
-            <div class="project-buttons">
-                <a href="https://planurtripweb.niat.tech/">View Work</a>
-            </div>
-
-        </div>
-<div class="project-card">
-
-    <h3>Lumina Fine Dining Website</h3>
-
-    <p>
-        Designed and developed a premium restaurant website
-        featuring elegant UI/UX, interactive sections,
-        menu showcases, reservation functionality, and
-        responsive design. Built to demonstrate how modern
-        hospitality businesses can establish a strong digital
-        presence through high-end web experiences.
-    </p>
-
-    <div class="tech-stack">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-        <span>UI/UX</span>
-    </div>
-
-    <div class="project-buttons">
-
-        <a href="https://lumina-lemon-eight.vercel.app/" target="_blank">
-            Live Demo
-        </a>
-
-    </div>
-
-</div>
-        <!-- Project 3 -->
-
-        <div class="project-card">
-
-            <h3>Semantic Search System</h3>
-
-            <p>
-        Built a semantic search system using text embeddings 
-        and Generative AI concepts to retrieve contextually 
-        relevant results based on meaning rather than exact keywords.
-            </p>
-
-            <div class="tech-stack">
-              <span>Python</span>
-              <span>Gen AI</span>
-              <span>Google Colab</span>
-            </div>
-
-        <div class="project-buttons">
-
-            <a href="https://colab.research.google.com/drive/1nR1ekVIhu265QqS-nLK7mM2Oe6ybIraD?usp=sharing" target="_blank">
-              View Colab
-            </a>
-
-         </div>
-
+  <div class="scene" aria-hidden="true">
+    <div class="hero-light"></div>
+    <img class="hero-portrait" src="assets/portrait.webp" width="1130" height="1392" alt="" fetchpriority="high">
+    <canvas class="scene-canvas" aria-hidden="true"></canvas>
+    <div class="hero-shade"></div>
+  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Manish Reddy, home">manish<span>.</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#projects">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home" aria-labelledby="hero-title" tabindex="-1">
+      <div class="hero-content">
+        <p class="hero-name">Gundam Manish Kumar Reddy</p>
+        <h1 id="hero-title" aria-label="Full-stack and AI developer"><span class="hero-word hero-word--stack" aria-hidden="true">Full-stack</span> <span class="hero-word hero-word--and" aria-hidden="true"><em>&amp;</em></span> <span class="hero-word hero-word--ai" aria-hidden="true">AI</span> <span class="hero-word hero-word--developer" aria-hidden="true">Developer</span></h1>
+        <p class="hero-summary">Computer Science &amp; Engineering student building full-stack web apps and practical AI tools.</p>
       </div>
-<!-- Task Tracker Management System -->
+      <a class="hero-cta" href="#projects"><span class="hero-cta-icon" aria-hidden="true">↓</span> View work</a>
+    </section>
 
-<div class="project-card">
-
-    <h3>Task Tracker Management System</h3>
-
-    <p>
-        Built a full-stack task management application using
-        React.js, Node.js, Express.js, and MongoDB. Features
-        include task creation, editing, deletion, status
-        tracking, and a responsive dashboard for efficient
-        task management.
-    </p>
-
-    <div class="tech-stack">
-        <span>React.js</span>
-        <span>Node.js</span>
-        <span>Express.js</span>
-        <span>MongoDB</span>
-    </div>
-
-    <div class="project-buttons">
-
-        <a href="https://github.com/manishreddy1818/Task-Tracker-Management-System" target="_blank">
-            GitHub Repository
-        </a>
-
-    </div>
-
-</div>
-<div class="project-card">
-
-    <h3>School Website Prototype (BRAVE Initiative)</h3>
-
-    <p>
-        Designed and developed a modern school website prototype
-        as part of the BRAVE initiative. The project demonstrates
-        how educational institutions can improve their digital
-        presence through responsive web design, streamlined
-        information access, and a professional online identity.
-    </p>
-
-    <div class="tech-stack">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-        <span>BRAVE</span>
-    </div>
-
-    <div class="project-buttons">
-        <a href="https://school-demo-website-rouge.vercel.app/" target="_blank">
-            Live Demo
-        </a>
-    </div>
-
-</div>
-      <!-- Project 4 -->
-
-<div class="project-card">
-
-    <h3>LLM Text Embeddings Exploration</h3>
-
-    <p>
-        Explored semantic text embeddings and vector 
-        representations using Generative AI concepts 
-        in Google Colab.
-    </p>
-
-    <div class="tech-stack">
-        <span>Python</span>
-        <span>Gen AI</span>
-        <span>Google Colab</span>
-    </div>
-
-    <div class="project-buttons">
-
-        <a href="https://colab.research.google.com/drive/1Ti_Wi2i3NYGZ7GOnDtk8wSw0cH8Feotw?usp=sharing" target="_blank">
-            View Colab
-        </a>
-
-    </div>
-
-</div>
-
-    </div>
-</section>
-<!-- Leadership Section -->
-
-<section class="leadership">
-
-    <h2>Leadership & Activities</h2>
-
-    <div class="leadership-container">
-
-        <div class="leadership-card">
-
-            <h3>Student Relations Head</h3>
-
-            <h4>NIAT Student General Council (NSGC)</h4>
-
-            <p>
-                Serving as a Student Relations Core Member,
-                acting as a bridge between students and the
-                institution. Responsible for coordinating
-                with Class Representatives, gathering student
-                feedback, supporting campus initiatives,
-                and helping improve the overall student experience.
-            </p>
-
+    <section class="work section-space" id="projects" aria-labelledby="work-title" tabindex="-1">
+      <div class="shell">
+        <div class="work-heading">
+          <h2 class="display-title" id="work-title">Selected <em>work.</em></h2>
+          <p>Web experiences, AI experiments, and the systems behind them.</p>
         </div>
-
-    </div>
-
-</section>
-<!-- Skills Section -->
-
-<section class="skills">
-
-    <h2>Skills</h2>
-
-    <div class="skills-container">
-
-        <div class="skill">
-            <p>HTML</p>
-            <div class="progress-bar">
-                <div class="progress html"></div>
+        <div id="gallery" class="gallery">
+          <div class="gallery-toolbar" data-enhanced hidden>
+            <div class="filters" role="group" aria-label="Project categories">
+              <button type="button" data-filter="All" aria-pressed="true">All</button>
+              <button type="button" data-filter="Web" aria-pressed="false">Web</button>
+              <button type="button" data-filter="AI" aria-pressed="false">AI</button>
+              <button type="button" data-filter="Full stack" aria-pressed="false">Full stack</button>
             </div>
-        </div>
-
-        <div class="skill">
-            <p>CSS</p>
-            <div class="progress-bar">
-                <div class="progress css"></div>
+            <div class="gallery-tools">
+              <div class="view-options" role="group" aria-label="Gallery layout">
+                <button type="button" data-view="strip" aria-pressed="false"><span class="strip-icon" aria-hidden="true"></span>Strip</button>
+                <button type="button" data-view="grid" aria-pressed="true"><span class="grid-icon" aria-hidden="true"></span>Grid</button>
+              </div>
+              <div class="strip-controls" role="group" aria-label="Browse projects" hidden>
+                <button type="button" data-step="-1" aria-label="Previous project">←</button>
+                <button type="button" data-step="1" aria-label="Next project">→</button>
+              </div>
             </div>
+          </div>
+          <ul class="project-list" id="project-list" aria-label="Portfolio projects">
+          <li class="project-card" data-category="AI">
+            <a class="project-link" href="work/saarthi/index.html">
+              <div class="project-cover cover-saarthi" aria-hidden="true">
+                <img src="assets/works/saarthi.webp" alt="" loading="eager" decoding="async">
+              </div>
+              <div class="project-caption">
+                <div><h3>SAARTHI AI Welfare Navigator</h3><p>AI <span>·</span> React / Generative AI</p></div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </li>
+          <li class="project-card" data-category="Web">
+            <a class="project-link" href="work/galaxy-cafe/index.html">
+              <div class="project-cover cover-galaxy-cafe" aria-hidden="true">
+                <span class="cover-label">Galaxy Café &amp; Restaurant</span>
+              </div>
+              <div class="project-caption">
+                <div><h3>Galaxy Café &amp; Restaurant</h3><p>Web <span>·</span> Hospitality website</p></div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </li>
+          <li class="project-card" data-category="Web">
+            <a class="project-link" href="work/lumina/index.html">
+              <div class="project-cover cover-lumina" aria-hidden="true">
+                <img src="assets/works/lumina.webp" alt="" loading="eager" decoding="async">
+              </div>
+              <div class="project-caption">
+                <div><h3>Lumina Fine Dining</h3><p>Web <span>·</span> HTML / CSS</p></div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </li>
+          <li class="project-card" data-category="AI">
+            <a class="project-link" href="work/ai-study-assistant/index.html">
+              <div class="project-cover cover-ai-study-assistant" aria-hidden="true">
+                <img src="assets/works/ai-study-assistant.webp" alt="" loading="eager" decoding="async">
+              </div>
+              <div class="project-caption">
+                <div><h3>AI Study Assistant</h3><p>AI <span>·</span> Python / Gemini API</p></div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </li>
+          <li class="project-card" data-category="Full stack">
+            <a class="project-link" href="work/task-tracker/index.html">
+              <div class="project-cover cover-task-tracker" aria-hidden="true">
+                <span class="cover-label">Task Tracker</span>
+              </div>
+              <div class="project-caption">
+                <div><h3>Task Tracker</h3><p>Full stack <span>·</span> React / Node.js</p></div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </li>
+          <li class="project-card" data-category="Web">
+            <a class="project-link" href="work/tourism/index.html">
+              <div class="project-cover cover-tourism" aria-hidden="true">
+                <img src="assets/works/tourism.webp" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="project-caption">
+                <div><h3>Tourism Website</h3><p>Web <span>·</span> HTML / CSS</p></div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </li>
+          <li class="project-card" data-category="AI">
+            <a class="project-link" href="work/semantic-search/index.html">
+              <div class="project-cover cover-semantic-search" aria-hidden="true">
+                <span class="cover-label">Semantic Search System</span>
+              </div>
+              <div class="project-caption">
+                <div><h3>Semantic Search System</h3><p>AI <span>·</span> Python / Text embeddings</p></div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </li>
+          <li class="project-card" data-category="Web">
+            <a class="project-link" href="work/brave-school/index.html">
+              <div class="project-cover cover-brave-school" aria-hidden="true">
+                <img src="assets/works/brave-school.webp" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="project-caption">
+                <div><h3>BRAVE School Website</h3><p>Web <span>·</span> HTML / CSS</p></div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </li>
+          <li class="project-card" data-category="AI">
+            <a class="project-link" href="work/llm-embeddings/index.html">
+              <div class="project-cover cover-llm-embeddings" aria-hidden="true">
+                <span class="cover-label">LLM Text Embeddings</span>
+              </div>
+              <div class="project-caption">
+                <div><h3>LLM Text Embeddings</h3><p>AI <span>·</span> Python / Text embeddings</p></div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </li>
+          </ul>
+          <div class="gallery-footer" data-enhanced hidden>
+            <p id="gallery-status" aria-live="polite" aria-atomic="true"></p>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <div class="skill">
-            <p>Bootstrap</p>
-            <div class="progress-bar">
-                <div class="progress bootstrap"></div>
-            </div>
+    <section class="about section-space" id="about" aria-labelledby="about-title" tabindex="-1">
+      <div class="shell about-grid">
+        <div class="about-intro">
+          <p class="eyebrow">About me</p>
+          <h2 id="about-title" class="display-title">Curious by <em>design.</em></h2>
+          <p>I’m Gundam Manish Kumar Reddy, a Computer Science &amp; Engineering student at NIAT. I build responsive web apps, work with REST APIs and databases, and prototype practical uses for generative AI.</p>
         </div>
-
-        <div class="skill">
-            <p>JavaScript</p>
-            <div class="progress-bar">
-                <div class="progress js"></div>
-            </div>
+        <div class="about-notes">
+          <dl class="about-list">
+            <div><dt>Education</dt><dd>B.Tech in Computer Science &amp; Engineering, NIAT. Cumulative CGPA of 9.30 in semesters 1–2.</dd></div>
+            <div><dt>Programming &amp; web</dt><dd>HTML5, CSS3, JavaScript, React, Bootstrap, responsive UI design, and foundational C++ and data structures</dd></div>
+            <div><dt>Backend &amp; databases</dt><dd>Node.js, Express, REST APIs, Supabase, MongoDB, PostgreSQL, SQL, and SQLite</dd></div>
+            <div><dt>AI &amp; tools</dt><dd>Gemini API, Hugging Face, Google Colab, prompt engineering, semantic search, text embeddings, and Lovable</dd></div>
+          </dl>
         </div>
-        <div class="skill">
-            <p>DATABASE MANAGEMENT SYSTEM</p>
-            <div class="progress-bar">
-                <div class="progress python"></div>
-            </div>
+      </div>
+      <div class="shell certificates leadership" id="leadership">
+        <h3>Leadership &amp; activities</h3>
+        <ul class="leadership-list">
+          <li><strong>Vice President, Sports Club</strong><p>Current role</p></li>
+          <li><strong>Former Head of Student Relations, NIAT Student General Council</strong><p>Worked with class representatives, gathered feedback, and represented student concerns.</p></li>
+          <li><strong>TakeOver’26 Grand Finale</strong><p>Team Straw-Hat Pirates, NIAT’s Agentic AI for Social Impact hackathon.</p></li>
+          <li><strong>Event Head &amp; Student Welfare</strong><p>Helped run campus events and supported anti-ragging awareness.</p></li>
+          <li><strong>Leadership Excellence Award, NSGC</strong><p>Recognized for the highest leadership contribution in the non-president category.</p></li>
+          <li><strong>Entrepreneurial Excellence Award, BRAVE (CMG)</strong><p>Team placed fourth on campus and generated ₹1.13 lakh in revenue.</p></li>
+        </ul>
+      </div>
+      <div class="shell certificates" id="certifications" tabindex="-1">
+        <h3>Certifications &amp; achievements</h3>
+        <ul class="certificate-list">
+          <li>
+            <a href="assets/images/embeddings.jpeg" target="_blank" rel="noopener" aria-label="LLM Text Embeddings (opens image in a new tab)">
+              <span><strong>LLM Text Embeddings</strong><small>Masterclass in applying text embeddings to language models</small></span><span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="assets/images/murfai.jpeg" target="_blank" rel="noopener" aria-label="Murf AI Workshop (opens image in a new tab)">
+              <span><strong>Murf AI Workshop</strong><small>Hands-on AI app building workshop</small></span><span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="assets/images/hackhuman.jpeg" target="_blank" rel="noopener" aria-label="Hack the Human Signal (opens image in a new tab)">
+              <span><strong>Hack the Human Signal</strong><small>Robotics and advanced technologies workshop</small></span><span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="assets/images/outskillai.jpeg" target="_blank" rel="noopener" aria-label="Generative AI Mastermind (opens image in a new tab)">
+              <span><strong>Generative AI Mastermind</strong><small>Workshop exploring generative AI</small></span><span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="assets/images/icat.jpeg" target="_blank" rel="noopener" aria-label="ICAT Examination Certificate (opens image in a new tab)">
+              <span><strong>ICAT Examination Certificate</strong><small>Internship Common Aptitude Test qualification</small></span><span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="assets/images/icatrank.jpeg" target="_blank" rel="noopener" aria-label="ICAT All India Rank 1470 (opens image in a new tab)">
+              <span><strong>ICAT All India Rank 1470</strong><small>Internship Common Aptitude Test ranking</small></span><span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact section-space" id="contact" aria-labelledby="contact-title" tabindex="-1">
+      <div class="shell contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title" class="display-title">Let’s <em>talk.</em></h2>
+          <p>Have a project in mind? I’d like to hear about it.</p>
         </div>
-        <div class="skill">
-            <p>SQL</p>
-            <div class="progress-bar">
-                <div class="progress html"></div>
-            </div>
-        </div>
-
-        <div class="skill">
-            <p>Python</p>
-            <div class="progress-bar">
-                <div class="progress python"></div>
-            </div>
-        </div>
-
-    </div>
-
-</section>
-<!-- Learning Section -->
-
-<section class="learning">
-
-    <h2>Currently Learning 🚀</h2>
-
-    <div class="learning-container">
-
-        <div class="learning-card">
-            <h3>C++</h3>
-            <p>Learning programming fundamentals and problem solving.</p>
-        </div>
-
-        <div class="learning-card">
-            <h3>DSA</h3>
-            <p>Exploring data structures and algorithmic thinking.</p>
-        </div>
-
-        <div class="learning-card">
-            <h3>LLM Fundamentals</h3>
-            <p>Understanding prompt engineering and AI workflows.</p>
-        </div>
-
-        <div class="learning-card">
-            <h3>Backend Development</h3>
-            <p>Learning server-side concepts and APIs using Python.</p>
-        </div>
-
-    </div>
-
-</section>
-<!-- Certifications Section -->
-
-<section id="certifications" class="certifications">
-
-    <h2>Certifications & Achievements</h2>
-
-    <div class="certification-container">
-
-        <!-- Certificate 1 -->
-
-        <div class="certificate-card">
-            <img src="assets/images/embeddings.jpeg" alt="">
-
-            <h3>LLM Text Embeddings</h3>
-
-            <p>
-                Completed a masterclass on applying 
-                text embeddings in LLM systems.
-            </p>
-        </div>
-
-        <!-- Certificate 2 -->
-
-        <div class="certificate-card">
-            <img src="assets/images/murfai.jpeg" alt="">
-
-            <h3>Murf AI Workshop</h3>
-
-            <p>
-                Participated in a hands-on AI app 
-                building workshop using Murf AI.
-            </p>
-        </div>
-
-        <!-- Certificate 3 -->
-
-        <div class="certificate-card">
-            <img src="assets/images/hackhuman.jpeg" alt="">
-
-            <h3>Hack the Human Signal</h3>
-
-            <p>
-                Participated in a robotics and 
-                advanced technologies workshop.
-            </p>
-        </div>
-
-        <!-- Certificate 4 -->
-
-        <div class="certificate-card">
-            <img src="assets/images/outskillai.jpeg" alt="">
-
-            <h3>Generative AI Mastermind</h3>
-
-            <p>
-                Completed an AI-focused workshop 
-                exploring Generative AI concepts.
-            </p>
-        </div>
-        <div class="certificate-card">
-            <img src="assets/images/icat.jpeg" alt="">
-
-            <h3>ICAT EXAMINATION CERETIFICATE</h3>
-
-            <p>
-                Qualified Internship Common Aptitude Test 
-                with an All India Rank of 1470.
-            </p>
-        </div>
-
-        <!-- Achievement Card -->
-
-        <div class="certificate-card">
-            <img src="assets/images/icatrank.jpeg" alt="">
-
-            <h3>ICAT AIR 1470</h3>
-
-            <p>
-                Qualified Internship Common Aptitude Test 
-                with an All India Rank of 1470. 
-            </p>
-        </div>
-
-    </div>
-
-</section>
-<!-- Contact Section -->
-
-<section id="contact" class="contact">
-
-    <h2>Contact Me</h2>
-
-    <p>
-        Interested in collaborating or discussing projects?
-        Feel free to connect with me.
-    </p>
-
-    <div class="contact-links">
-
-        <a href="mailto:manish0reddy@gmail.com">
-            📧 Email
-        </a>
-
-        <a href="https://www.linkedin.com/in/gundam-manish-kumar-reddy-a8b694380/" target="_blank">
-            💼 LinkedIn
-        </a>
-
-        <a href="https://github.com/manishreddy1818" target="_blank">
-            💻 GitHub
-        </a>
-
-        <a href="https://huggingface.co/Manishreddy18" target="_blank">
-            🤗 Hugging Face
-        </a>
-
-    </div>
-
-</section>
-
-  
-  <script src="script.js"></script>
-
+        <ul class="contact-links">
+          <li><a href="mailto:manish0reddy@gmail.com">Email <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/gundam-manish-kumar-reddy-a8b694380/">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/manishreddy1818">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://huggingface.co/Manishreddy18">Hugging Face <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell"><span>Gundam Manish Kumar Reddy</span><a href="#home">Back to top <span aria-hidden="true">↑</span></a></div>
+  </footer>
 </body>
 </html>
